@@ -4,7 +4,7 @@ description: Find or use a movie or TV SRT, verify and repair it, translate requ
 license: MIT
 metadata:
   author: CinemaCC
-  version: "0.6.0"
+  version: "0.7.0"
 ---
 
 # CinemaCC Subtitle Skill
@@ -57,7 +57,7 @@ A repair route ends with a structurally validated source-language SRT, a changed
 
 Use this stage only when the user requests a target-language track. Read [references/translation-and-qa.md](references/translation-and-qa.md).
 
-Translate each target directly from the approved source. The stage ends with standalone SRT files that passed structural validation, semantic cue-boundary review, and target-language QA, plus narrow waivers for any reviewed warning that cannot be fixed without changing timing or meaning.
+Translate each target directly from the approved source. When ranges go to separate workers, give them [references/chunk-worker-prompt.md](references/chunk-worker-prompt.md). The stage ends with standalone SRT files that passed structural validation, semantic cue-boundary review, and target-language QA, plus narrow waivers for any reviewed warning that cannot be fixed without changing timing or meaning.
 
 ## Stage 4: deliver
 

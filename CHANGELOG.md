@@ -4,6 +4,20 @@ All notable changes to this repository are documented here. The project follows
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html). The version in
 `SKILL.md` (`metadata.version`) is authoritative; every plugin manifest mirrors it.
 
+## [0.7.0] - 2026-12-12
+
+### Added
+
+- `references/chunk-worker-prompt.md`: the translation rules as one prompt for range workers that never read the
+  skill (subagents or direct model requests), between `prompt:start` and `prompt:end` markers so services can send it
+  verbatim. It sets per-line limits (22 CJK, 48 English, 42 otherwise) and a narrow rule for misheard names.
+
+### Changed
+
+- Glossary guidance asks for misheard forms of names in a speech-recognized source as their own rows, so workers
+  render them without guessing.
+- Range workers' answers are checked for missing cues, lost tags and text slid onto neighbouring cues before merge.
+
 ## [0.6.0] - 2026-08-29
 
 ### Added

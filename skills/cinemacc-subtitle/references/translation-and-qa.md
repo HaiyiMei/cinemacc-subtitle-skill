@@ -26,6 +26,8 @@ Workbook columns are `number`, `timestamp`, `source`, `refined`, one column per 
 
 Use `high`, `medium`, `low`, or `unreviewed` confidence. Keep uncertainty details outside viewing text. Use glossary columns `source`, the source tag, target tags, and `notes`.
 
+Build the glossary from the whole source before any translation, and research the official target-language forms of names and titles when unsure. A source made by speech recognition often mishears names as ordinary words or other names. Look up the work's full character list (every named character, minor ones too, such as a twin mentioned once) and put each in the glossary even if the source never spells the name right. Check every unusual word against that list, including ordinary words standing where a name belongs ("she's a wallop" for a character, "is Mary Lee still a twin" for Merrilee), and add each misheard form as its own glossary row: the misheard spelling in `source`, the canonical target rendering in each target column, and `misheard <correct name>; cues <numbers>` in `notes`. Translators then render it without guessing.
+
 ## Translate from the approved source
 
 - Preserve cue identity, timestamp, fragments, ambiguity, pauses, interruptions, and tag sequence.
@@ -45,7 +47,7 @@ Split long workbooks into disjoint ranges:
 python3 "$TOOL" split-workbook work/subtitle-job work/subtitle-chunks --size 150
 ```
 
-Give every range the same context pack and glossary. Adjacent cues are read-only context. Never let workers edit overlapping rows. The main agent owns glossary changes, semantic boundary review across chunk edges, cross-range consistency, uncertainty resolution, and final QA.
+Give every range the same context pack and glossary. Adjacent cues are read-only context. When workers are separate model requests or subagents, give each one the prompt in [chunk-worker-prompt.md](chunk-worker-prompt.md), which states these translation rules for a worker that never reads this skill. Check each worker answer before accepting it: every cue present, tags kept, and no translation far longer than its source cue, which means text slid onto neighbouring cues; ask again for the range when several cues slid. Never let workers edit overlapping rows. The main agent owns glossary changes, semantic boundary review across chunk edges, cross-range consistency, uncertainty resolution, and final QA.
 
 Merge completed ranges deterministically:
 
